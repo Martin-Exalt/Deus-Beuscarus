@@ -1133,7 +1133,7 @@ img,svg,table,pre{max-width:100%}
 @media (max-width:700px){.bd-planche .bd-case,.bd-planche .bd-case.inverse{width:100%;grid-template-columns:1fr}}
 .vue-plateau-barre button{box-shadow:none!important}
 /* titre du plateau en lettres d’or, comme dans l’ambiance Orage */
-.tete .logo{background:linear-gradient(100deg,#9a6a14 0%,#f6dc8a 22%,#fff8e0 32%,#e3b24a 46%,#a8741a 62%,#f6dc8a 80%,#c8961e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2508) drop-shadow(0 0 14px #e0b13a66);animation:oaReflet 7s ease-in-out infinite}
+.tete .logo{background:linear-gradient(100deg,#6e4507 0%,#a8741a 20%,#d9a62e 34%,#f2cf6a 42%,#c8961e 52%,#8a5a10 68%,#c8961e 84%,#7a4e0a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px #3a2508;filter:drop-shadow(0 1px 0 #3a2508) drop-shadow(0 2px 3px #2a211855);animation:oaReflet 7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.tete .logo{animation:none}}
 .bd-scene{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c9d8e6'/%3E%3Cstop offset='1' stop-color='%23eef2f4'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23e7dcc6'/%3E%3Cstop offset='.45' stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23d9cbb0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M420 900L700 470L760 520L820 400L900 500L980 450L1220 900Z' fill='url(%23m)' opacity='.75'/%3E%3Cpath d='M790 430L820 400L850 440L835 432L820 448L805 436Z' fill='%23fff'/%3E%3Cg fill='%23fffdf7' opacity='.95'%3E%3Cellipse cx='200' cy='860' rx='320' ry='90'/%3E%3Cellipse cx='520' cy='880' rx='300' ry='80'/%3E%3Cellipse cx='880' cy='870' rx='360' ry='95'/%3E%3Cellipse cx='1250' cy='880' rx='320' ry='85'/%3E%3Cellipse cx='1500' cy='850' rx='260' ry='90'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.6'%3E%3Cellipse cx='330' cy='300' rx='150' ry='34'/%3E%3Cellipse cx='420' cy='285' rx='90' ry='30'/%3E%3Cellipse cx='1270' cy='210' rx='170' ry='36'/%3E%3Cellipse cx='1180' cy='198' rx='80' ry='26'/%3E%3C/g%3E%3Cg%3E%3Crect x='30' y='120' width='90' height='780' fill='url(%23c)'/%3E%3Cg stroke='%23cbbb9a' stroke-width='3'%3E%3Cpath d='M50 140V880M75 140V880M100 140V880'/%3E%3C/g%3E%3Crect x='14' y='96' width='122' height='30' rx='4' fill='%23efe4cc' stroke='%23cbbb9a' stroke-width='3'/%3E%3Crect x='6' y='80' width='138' height='18' fill='%23f6eedc' stroke='%23cbbb9a' stroke-width='3'/%3E%3Crect x='1480' y='120' width='90' height='780' fill='url(%23c)'/%3E%3Cg stroke='%23cbbb9a' stroke-width='3'%3E%3Cpath d='M1500 140V880M1525 140V880M1550 140V880'/%3E%3C/g%3E%3Crect x='1464' y='96' width='122' height='30' rx='4' fill='%23efe4cc' stroke='%23cbbb9a' stroke-width='3'/%3E%3Crect x='1456' y='80' width='138' height='18' fill='%23f6eedc' stroke='%23cbbb9a' stroke-width='3'/%3E%3Cpath d='M0 30H1600V80H0Z' fill='%23f6eedc' stroke='%23cbbb9a' stroke-width='3'/%3E%3Cpath d='M0 58H1600' stroke='%23c8961e' stroke-width='4' stroke-dasharray='18 10'/%3E%3C/g%3E%3C/svg%3E") center bottom/cover no-repeat fixed,radial-gradient(ellipse at 50% 18%,#fff3cf 0%,#f6dca0 22%,#b9d4ea 58%,#8fb5d6 100%) fixed;}
 .bd-titre{color:#5a4320;text-shadow:0 2px 0 #fffaf0}
@@ -1332,6 +1332,9 @@ body.tel-orage #app{background:transparent!important}
 body.tel-orage .card,body.tel-orage .carte-tiree,body.tel-orage .recap-tel .rc{background:#0e1424e6;border-color:#e3b24a66}
 body.tel-orage h1,body.tel-orage h2{color:#f6dc8a}
 
+.plein-ecran{display:inline-grid;place-items:center;color:var(--encre)}
+.op-outils{position:fixed;top:14px;right:14px;z-index:6;display:flex;gap:8px}
+.op-outils .son{background:#f5ead2;border:1.5px solid #e3b24a;color:#2a2118}
 </style>
 </head>
 <body>
@@ -7252,7 +7255,7 @@ function rendrePlateau() {
     $app.innerHTML = `<h1>Plateau</h1><p class="muted">${horsLigne ? "La partie est injoignable pour l’instant." : "Chargement de la partie…"}</p><button id="nouv">Créer une nouvelle partie</button>`;
     document.getElementById("nouv").onclick = quitterPlateau; return;
   }
-  const tete = `<div class="tete"><h1 class="logo">Deus Beuscarus</h1><div class="meta">${test ? `<span class="puce">Mode test</span>` : `<span class="puce">CODE · ${esc(code)}</span>`}<button class="son" id="son" aria-pressed="${!window.DB_MUET}" title="${window.DB_MUET ? "Activer le son" : "Couper le son"}">${DB.icone(window.DB_MUET ? "son-off" : "son-on", 24)}</button>${test ? "" : `<button class="son ${confirmeNouv ? "danger" : ""}" id="nouvp">${confirmeNouv ? "Confirmer : nouvelle partie" : "Nouvelle partie"}</button>`}</div></div>`;
+  const tete = `<div class="tete"><h1 class="logo">Deus Beuscarus</h1><div class="meta">${test ? `<span class="puce">Mode test</span>` : `<span class="puce">CODE · ${esc(code)}</span>`}<button class="son" id="son" aria-pressed="${!window.DB_MUET}" title="${window.DB_MUET ? "Activer le son" : "Couper le son"}">${DB.icone(window.DB_MUET ? "son-off" : "son-on", 24)}</button>${boutonPleinEcran()}${test ? "" : `<button class="son ${confirmeNouv ? "danger" : ""}" id="nouvp">${confirmeNouv ? "Confirmer : nouvelle partie" : "Nouvelle partie"}</button>`}</div></div>`;
   if (jeu.statut === "attente" || !jeu.scores) {
     $app.className = "";
     $app.innerHTML = olympePage(`<span class="oa-medaillon petit">${DB.icone("laurier", 54)}</span><h1 class="oa-titre petit">Deus Beuscarus</h1><div class="oa-meandre"></div>
@@ -7262,7 +7265,7 @@ function rendrePlateau() {
       <p class="op-texte petit">Garde cet écran ouvert pendant toute la partie : c’est lui qui garde la partie et la transmet aux téléphones.</p>
       <p class="op-texte petit">Dès qu’un joueur complète ${OBJECTIFS_POUR_FINIR} objectifs, la partie se termine à la fin du tour.</p>
       <div class="oa-actions"><button class="oa-bouton or" id="go" ${busy ? "disabled" : ""}>${joueursLobby.length ? "Lancer la partie" : "Voir le plateau sans joueur"}</button><button class="oa-bouton" id="nouv">Nouvelle partie</button></div>
-      <p class="err">${esc(erreur)}</p><button class="son op-son" id="son" aria-pressed="${!window.DB_MUET}" title="${window.DB_MUET ? "Activer le son" : "Couper le son"}">${DB.icone(window.DB_MUET ? "son-off" : "son-on", 24)}</button>`, "op-salle");
+      <p class="err">${esc(erreur)}</p><div class="op-outils"><button class="son" id="son" aria-pressed="${!window.DB_MUET}" title="${window.DB_MUET ? "Activer le son" : "Couper le son"}">${DB.icone(window.DB_MUET ? "son-off" : "son-on", 24)}</button>${boutonPleinEcran()}</div>`, "op-salle");
     lierSon();
     document.getElementById("go").onclick = lancer;
     document.getElementById("nouv").onclick = quitterPlateau; lierNouvelle(); return;
@@ -7966,7 +7969,20 @@ function olympeDecor() {
       <path d="M10 50L260 2L510 50z" fill="url(#marbre)"/><rect x="0" y="44" width="520" height="12" fill="url(#marbre)"/>${[30, 120, 210, 276, 366, 456].map(colonne).join("")}<rect x="-10" y="280" width="540" height="12" fill="#121827"/></svg>`;
 }
 /* page d'entrée dans le même esprit que l'accueil */
-const olympePage = (contenu, cls = "") => `<section class="olympe-accueil olympe-page ${cls}">${olympeDecor()}<div class="oa-contenu op-contenu">${contenu}</div></section>`;
+/* plein écran pour le plateau (télé, ordinateur) */
+const pleinEcranDispo = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+const enPleinEcran = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const boutonPleinEcran = () => pleinEcranDispo() ? `<button class="son plein-ecran" aria-pressed="${enPleinEcran()}" title="${enPleinEcran() ? "Quitter le plein écran" : "Plein écran"}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${enPleinEcran() ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg></button>` : "";
+function basculerPleinEcran() {
+  const d = document.documentElement;
+  if (enPleinEcran()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else (d.requestFullscreen || d.webkitRequestFullscreen).call(d).catch?.(() => {});
+}
+document.addEventListener("click", e => { if (e.target.closest?.(".plein-ecran")) basculerPleinEcran(); });
+["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => document.querySelectorAll(".plein-ecran").forEach(b => { b.outerHTML = boutonPleinEcran(); })));
+const boutonSonOlympe = () => `<button class="son op-son op-son-auto" aria-pressed="${!window.DB_MUET}" title="${window.DB_MUET ? "Activer le son" : "Couper le son"}">${DB.icone(window.DB_MUET ? "son-off" : "son-on", 24)}</button>`;
+const olympePage = (contenu, cls = "") => `<section class="olympe-accueil olympe-page ${cls}">${olympeDecor()}<div class="oa-contenu op-contenu">${contenu}</div>${cls.includes("op-salle") ? "" : boutonSonOlympe()}</section>`;
+document.addEventListener("click", e => { if (e.target.closest?.(".op-son-auto")) { window.DB_MUET = !window.DB_MUET; store("jdd-son", window.DB_MUET ? "0" : "1"); rendre(); } });
 function rendreAccueil() {
   $app.className = "";
   $app.innerHTML = `<section class="olympe-accueil" aria-labelledby="titre-accueil">${olympeDecor()}
@@ -7977,7 +7993,7 @@ function rendreAccueil() {
       <p class="oa-accroche">Gagnez les faveurs des Dieux Beuscarus pour atteindre vos objectifs.</p>
       <div class="oa-actions"><a href="#plateau" class="oa-bouton or">Afficher le plateau</a><a href="#joueur" class="oa-bouton">Je suis joueur</a></div>
       <div class="oa-secondaires"><a href="#test">Mode test</a><span aria-hidden="true">·</span><a href="#objets">Modifier les objets</a></div>
-      <p class="oa-aide">Le plateau se partage avec tout le monde (télé, ordinateur). Chaque joueur utilise son téléphone. Le mode test simule une partie sur un seul écran.</p>
+      ${boutonSonOlympe()}<p class="oa-aide">Le plateau se partage avec tout le monde (télé, ordinateur). Chaque joueur utilise son téléphone. Le mode test simule une partie sur un seul écran.</p>
     </div></section>`;
 }
 /* Mode test : lancer directement un mini-jeu, avec le Joueur 1 comme déclencheur */
@@ -8250,6 +8266,92 @@ function animerCloche() {
   jouerPopup(d, () => DB.son("cloche"), 2400);
 }
 window.DB_MUET = load("jdd-son") === "0";
+
+/* ---------- Musique d’ambiance ----------
+   Deux thèmes originaux composés pour le jeu, joués par le navigateur (rien à télécharger) :
+   « L’Olympe » pour les menus (solennel : bourdon, lyre et tambours graves, mode phrygien)
+   et « L’Agora » pendant la partie (léger : lyre et aulos, mode dorien), à faible volume.
+   Si des fichiers sons/musique-menu.mp3 ou sons/musique-jeu.mp3 sont posés à côté du jeu, ils sont joués à la place. */
+const MUSIQUE_FICHIERS = {menu: "sons/musique-menu.mp3", jeu: "sons/musique-jeu.mp3"};
+const musique = {theme: null, fichier: null, sortie: null, minuteur: null, pas: 0, prochain: 0, fichiers: {}};
+const MUS = {
+  menu: {bpm: 66, vol: .5, base: 146.83, mode: [0, 1, 3, 5, 7, 8, 10, 12, 13, 15],
+    // mélodie (degrés du mode, null = silence), 32 temps ; basse du bourdon par mesure de 8 temps
+    mel: [4, null, 3, null, 2, 1, 2, null, 0, null, null, null, 1, 2, 3, null, 4, null, 5, 4, 3, null, 2, null, 1, null, 0, null, null, null, null, null],
+    basse: [0, 0, 5 - 12, 0], tambour: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]},
+  jeu: {bpm: 92, vol: .22, base: 196, mode: [0, 2, 3, 5, 7, 9, 10, 12, 14, 15],
+    mel: [2, 3, 4, null, 4, 3, 2, 1, 2, null, 0, null, null, null, null, null, 4, 5, 6, null, 5, 4, 3, null, 2, 1, 0, null, null, null, null, null],
+    basse: [0, 3, 4, 0], tambour: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]}
+};
+function musNote(m, d, oct = 0) { const n = Math.floor(d / 7), r = ((d % 7) + 7) % 7; return m.base * Math.pow(2, (m.mode[r] + 12 * (n + oct)) / 12); }
+function musLyre(c, t, f, v, sortie) {
+  [1, 1.004].forEach((k, i) => { const o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
+    o.type = i ? "sawtooth" : "triangle"; o.frequency.value = f * k; fl.type = "lowpass"; fl.frequency.setValueAtTime(2600, t); fl.frequency.exponentialRampToValueAtTime(700, t + 1.2);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * (i ? .25 : 1), t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 1.6);
+    o.connect(fl); fl.connect(g); g.connect(sortie); o.start(t); o.stop(t + 1.7); });
+}
+function musAulos(c, t, f, dur, v, sortie) {
+  const o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), g = c.createGain(), fl = c.createBiquadFilter();
+  o.type = "sawtooth"; o.frequency.value = f; lfo.frequency.value = 5.2; lg.gain.value = f * .012; lfo.connect(lg); lg.connect(o.frequency);
+  fl.type = "bandpass"; fl.frequency.value = f * 2.2; fl.Q.value = 1.4;
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .08); g.gain.setValueAtTime(v, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(fl); fl.connect(g); g.connect(sortie); o.start(t); lfo.start(t); o.stop(t + dur + .05); lfo.stop(t + dur + .05);
+}
+function musBourdon(c, t, f, dur, v, sortie) {
+  [1, 1.5, 2.003].forEach((k, i) => { const o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
+    o.type = "sawtooth"; o.frequency.value = f * k; fl.type = "lowpass"; fl.frequency.value = 420;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v / (i + 1), t + .6); g.gain.setValueAtTime(v / (i + 1), t + dur - .5); g.gain.linearRampToValueAtTime(.0001, t + dur);
+    o.connect(fl); fl.connect(g); g.connect(sortie); o.start(t); o.stop(t + dur + .05); });
+}
+function musTambour(c, t, v, sortie) {
+  const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(45, t + .35);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .5);
+  o.connect(g); g.connect(sortie); o.start(t); o.stop(t + .55);
+}
+function musPlanifier() {
+  const m = MUS[musique.theme]; if (!m || !musique.sortie) return;
+  const c = audioCtx(), temps = 60 / m.bpm / 2;
+  while (musique.prochain < c.currentTime + .6) {
+    const t = musique.prochain, k = musique.pas % m.mel.length, mesure = Math.floor(musique.pas / 8) % m.basse.length;
+    if (musique.pas % 8 === 0) musBourdon(c, t, musNote(m, m.basse[mesure], -1), temps * 8 + .3, musique.theme === "menu" ? .16 : .06, musique.sortie);
+    const d = m.mel[k]; if (d != null) { if (musique.theme === "menu") musAulos(c, t, musNote(m, d), temps * 1.8, .1, musique.sortie); else musLyre(c, t, musNote(m, d), .16, musique.sortie); }
+    if (musique.pas % 2 === 0) musLyre(c, t, musNote(m, [0, 2, 4, 2][(musique.pas / 2) % 4] + m.basse[mesure]), musique.theme === "menu" ? .07 : .06, musique.sortie);
+    if (m.tambour[musique.pas % m.tambour.length]) musTambour(c, t, musique.theme === "menu" ? .35 : .14, musique.sortie);
+    musique.pas++; musique.prochain += temps;
+  }
+}
+function musArreter() {
+  clearInterval(musique.minuteur); musique.minuteur = null;
+  if (musique.sortie) { const g = musique.sortie, c = audioCtx(); g.gain.setTargetAtTime(.0001, c.currentTime, .4); setTimeout(() => g.disconnect(), 1800); musique.sortie = null; }
+  if (musique.fichier) { const a = musique.fichier; let v = a.volume; const f = setInterval(() => { v -= .05; if (v <= 0) { clearInterval(f); a.pause(); } else a.volume = v; }, 80); musique.fichier = null; }
+  musique.theme = null;
+}
+function musJouer(theme) {
+  if (window.DB_MUET || !theme) { if (musique.theme) musArreter(); return; }
+  if (musique.theme === theme) return;
+  musArreter(); musique.theme = theme;
+  const essai = musique.fichiers[theme] = musique.fichiers[theme] || (() => { const a = new Audio(MUSIQUE_FICHIERS[theme]); a.loop = true; a.etat = "attente"; a.addEventListener("canplaythrough", () => { a.etat = "ok"; }, {once: true}); a.addEventListener("error", () => { a.etat = "absent"; }, {once: true}); a.load(); return a; })();
+  const demarrerSynthe = () => {
+    if (musique.theme !== theme || musique.fichier) return;
+    const c = audioCtx(); musique.sortie = c.createGain(); musique.sortie.gain.setValueAtTime(.0001, c.currentTime); musique.sortie.gain.linearRampToValueAtTime(MUS[theme].vol, c.currentTime + 2);
+    musique.sortie.connect(c.destination); musique.pas = 0; musique.prochain = c.currentTime + .1; musPlanifier(); musique.minuteur = setInterval(musPlanifier, 200);
+  };
+  const viaFichier = () => { if (musique.theme !== theme) return; essai.volume = theme === "jeu" ? .25 : .55; essai.currentTime = 0; essai.play().then(() => { musique.fichier = essai; }).catch(demarrerSynthe); };
+  if (essai.etat === "ok") viaFichier();
+  else if (essai.etat === "absent") demarrerSynthe();
+  else setTimeout(() => { if (essai.etat === "ok") viaFichier(); else demarrerSynthe(); }, 700);
+}
+/* thème selon l’écran : menus → Olympe, plateau en jeu → Agora ; jamais sur les téléphones en jeu */
+function musiqueSelonEcran() {
+  const v = vue();
+  if (v === "joueur") { if (!jeu || jeu.statut === "attente" || !jeu.scores) musJouer("menu"); else musJouer(null); return; }
+  if (v === "plateau" || v === "test") musJouer(jeu && jeu.statut !== "attente" && jeu.scores ? "jeu" : "menu");
+  else if (v === "" || v === "accueil") musJouer("menu");
+  else musJouer(null);
+}
+/* les navigateurs n’autorisent le son qu’après un premier geste : la musique démarre au premier appui */
+let musiqueAutorisee = false;
+["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (!musiqueAutorisee) { musiqueAutorisee = true; musiqueSelonEcran(); } }, {capture: true}));
 /* Essai : ambiance « Orage » pour le plateau en jeu (ciel d'orage, thème sombre, accents dorés) */
 const themeOrage = () => (load("deus-theme-plateau") || "orage") === "orage";
 function appliquerTheme() {
@@ -8264,7 +8366,7 @@ function appliquerTheme() {
 }
 document.addEventListener("click", e => { if (e.target.closest?.("#themebt")) { store("deus-theme-plateau", themeOrage() ? "agora" : "orage"); rendre(); } });
 function rendre() {
-  setTimeout(apresRendu, 20); setTimeout(appliquerTheme, 0);
+  setTimeout(apresRendu, 20); setTimeout(appliquerTheme, 0); setTimeout(() => { if (musiqueAutorisee) musiqueSelonEcran(); }, 0);
   setTimeout(animerCloche, 0); setTimeout(animerDe, 0); setTimeout(animerTaureau, 0); setTimeout(animerPiece, 0); setTimeout(animerCarteSpe, 0); setTimeout(animerColere, 0);
   const v0 = vue();
   $app.className = v0 === "plateau" ? "plat large" : "";
