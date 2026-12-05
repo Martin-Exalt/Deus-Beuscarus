@@ -374,7 +374,16 @@ a{color:var(--egee)}
 .carte-vue{display:block;background:var(--surface-haute);border:2px solid var(--ligne);border-radius:var(--r-carte);padding:10px 12px;font-size:15px;line-height:21px}
 .cd-transverse .jauge{display:flex;justify-content:center}
 /* Lignes d’objectifs (pions, scores) */
-.lignes-pions{display:grid;gap:8px}
+.lignes-pions{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lignes-pions>.card,.lignes-pions>.total-ligne{grid-column:1/-1}
+.lignes-pions .ligne-pion{grid-template-columns:auto minmax(0,1fr);gap:2px 8px;padding:6px 8px;align-content:start}
+.lignes-pions .ligne-pion>.lp-obj{grid-row:span 2}
+.lignes-pions .ligne-pion .medaillon{width:36px;height:36px}
+.lignes-pions .ligne-pion .lp-nom{font-size:10px;line-height:12px}
+.lignes-pions .ligne-pion>.muted.small{display:none}
+.lignes-pions .ligne-pion>.lp-etat:empty{display:none}
+.lignes-pions .ligne-pion>.pas{grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:2px}
+.lignes-pions .pas button{width:40px;height:40px}
 .ligne-pion{display:grid;grid-template-columns:62px auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px;border-radius:var(--r-carte);background:var(--surface-haute);box-shadow:var(--relief-1);border:2px solid transparent}
 .ligne-pion.score{cursor:pointer}
 .ligne-pion .lp-etat{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -1016,6 +1025,10 @@ img,svg,table,pre{max-width:100%}
 /* ---------- Vue plateau du téléphone ---------- */
 .vue-plateau-barre{position:sticky;bottom:0;z-index:20;display:flex;justify-content:center;padding:12px 0 calc(10px + env(safe-area-inset-bottom,0px));margin-top:16px;background:none}
 .vue-plateau-barre button{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px!important;font:700 18px var(--font-titre);box-shadow:var(--relief-2);background:var(--surface-haute);border:3px solid var(--egee)}
+.vue-plateau-barre{gap:10px}
+.vue-plateau-barre button.vp-valider{flex:1 1 auto;max-width:62%;justify-content:center;margin:0;padding:0 18px;font-size:17px;background:var(--egee);color:var(--sur-egee);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vue-plateau-barre button.vp-valider:disabled{opacity:.45}
+.vue-plateau-barre #vueplat{flex:none;padding:0 18px;font-size:16px}
 .vue-plateau-barre button.on{background:var(--egee);color:var(--sur-egee)}
 .roue-tel{padding:6px}
 .roue-tel svg.roue{width:100%;height:auto}
@@ -4262,7 +4275,7 @@ const CARTES = [
 {"id": "guillemette-01", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "\"Jésus reviens, Jésus reviens, Jésus reviens parmis les tiens\"", "type": "immediat", "nb": 1, "e": {"t": "gain", "n": 5}, "src": ["Guillemétèr", 1, "Bonheur", "\"Jésus reviens, Jésus reviens, Jésus reviens parmis les tiens\"", "5 point sur \"objectif\"", "immédiat", 1]},
 {"id": "guillemette-02", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "C'est dimanche matin !", "type": "longue_duree", "nb": 1, "e": {"t": "par_tour", "n": 1}, "src": ["Guillemétèr", 1, "Bonheur", "C'est dimanche matin !", "\"+1\" point par tour sur l'objectif", "longue durée", 1]},
 {"id": "guillemette-03", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "Tu es en charge de l'ouverture des églises de la paroisse", "type": "longue_duree", "nb": 1, "e": {"t": "pion_x2_perm"}, "src": ["Guillemétèr", 1, "Bonheur", "Tu es en charge de l'ouverture des églises de la paroisse", "Si tu poses 1 pion dans cet objectif, il vaut +2 au lieu de +1", "longue durée", 1]},
-{"id": "guillemette-04", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "Pèlerinage à Lourdes avec ton chrichri d'amou", "type": "immediat", "nb": 2, "e": {"t": "gain_vol", "n": 2, "vol": "lignee"}, "src": ["Guillemétèr", 1, "Bonheur", "Pèlerinage à Lourdes avec ton chrichri d'amou", "+2, voles 1 point en lignée", "immédiat", 2]},
+{"id": "guillemette-04", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "Pèlerinage à Lourdes avec ton chrichri d'amour", "type": "immediat", "nb": 2, "e": {"t": "gain_vol", "n": 2, "vol": "lignee"}, "src": ["Guillemétèr", 1, "Bonheur", "Pèlerinage à Lourdes avec ton chrichri d'amour", "+2, voles 1 point en lignée", "immédiat", 2]},
 {"id": "guillemette-05", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "Chemin de compostelle", "type": "immediat", "nb": 2, "e": {"t": "gain", "n": 2}, "src": ["Guillemétèr", 1, "Bonheur", "Chemin de compostelle", "+2", "immédiat", 2]},
 {"id": "guillemette-06", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "Nuitée au Mont Saint Michel", "type": "immediat", "nb": 2, "e": {"t": "gain", "n": 2}, "src": ["Guillemétèr", 1, "Bonheur", "Nuitée au Mont Saint Michel", "+2", "immédiat", 2]},
 {"id": "guillemette-07", "dieu": "guillemette", "num": 1, "obj": "bonheur", "texte": "Tu fredonnes un chant lithurgique", "type": "immediat", "nb": 2, "e": {"t": "gain", "n": 1}, "src": ["Guillemétèr", 1, "Bonheur", "Tu fredonnes un chant lithurgique", "Pendant ce tour, chaque pion posé en Bonheur te rapporte 1 pion au prochain tour", "immédiat", 2]},
@@ -4301,7 +4314,7 @@ const CARTES = [
 {"id": "martin-12", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Tous tes amis sont là, tu es en terrain conquis", "type": "fin_de_tour", "nb": 2, "e": {"t": "pion_x2_tour"}, "src": ["Martès", 2, "Blague", "Tous tes amis sont là, tu es en terrain conquis", "pendant ce tour, tous les pions que tu mets en objectif n°2 valent 2", "Fin de tour", 2]},
 {"id": "martin-13", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Tu te fais passer toute la soirée pour \"Etienne\" \"Trapéziste\".", "type": "immediat", "nb": 2, "e": {"t": "gain", "n": 3}, "src": ["Martès", 2, "Blague", "Tu te fais passer toute la soirée pour \"Etienne\" \"Trapéziste\".", "+3", "immédiat", 2]},
 {"id": "martin-14", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Fou-rire général", "type": "immediat", "nb": 2, "e": {"t": "fou_rire", "n": 3, "autres": 1}, "src": ["Martès", 2, "Blague", "Fou-rire général", "+3 pour toi et +1 pour tous les autres joueurs", "immédiat", 2]},
-{"id": "martin-15", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Tu te mets à genoux au macdo pour faire une \"demande en marige\"", "type": "immediat", "nb": 2, "e": {"t": "gain", "n": 2}, "src": ["Martès", 2, "Blague", "Tu te mets à genoux au macdo pour faire une \"demande en marige\"", "+2", "immédiat", 2]},
+{"id": "martin-15", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Tu te mets à genoux au macdo pour faire une \"demande en mariage\"", "type": "immediat", "nb": 2, "e": {"t": "gain", "n": 2}, "src": ["Martès", 2, "Blague", "Tu te mets à genoux au macdo pour faire une \"demande en mariage\"", "+2", "immédiat", 2]},
 {"id": "martin-16", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Tu mets des objets dans tes narines", "type": "immediat", "nb": 2, "e": {"t": "gain", "n": 1}, "src": ["Martès", 2, "Blague", "Tu mets des objets dans tes narines", "Pendant ce tour, chaque pion posé en Blague te rapporte 1 pion au prochain tour", "immédiat", 2]},
 {"id": "martin-17", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Tu fais un bide", "type": "immediat", "nb": 2, "e": {"t": "donner", "n": 1}, "src": ["Martès", 2, "Blague", "Tu fais un bide", "donne un point à la personne de ton choix", "immédiat", 2]},
 {"id": "martin-18", "dieu": "martin", "num": 2, "obj": "humour", "texte": "Bon joueur quand tu gagnes, tu te permets une blague singlante après une victoire", "type": "immediat", "nb": 2, "e": {"t": "multi", "l": [{"o": "humour", "n": 1}, {"o": "jeux", "n": 1}]}, "src": ["Martès", 2, "Blague", "Bon joueur quand tu gagnes, tu te permets une blague singlante après une victoire", "+1 obj n°2, et +1 obj n°1", "immédiat", 2]},
@@ -5593,12 +5606,16 @@ function etapeHtml() {
   </div>
   <div class="etape-file">${jeu.ordre.map((id, i) => `<span class="puce ${i < k ? "fait" : i === k ? "encours" : ""}">${pastille(id, 24)} ${esc(jeu.noms[id])} ${i < k ? coche() : ""}</span>`).join("")}</div>`;
 }
+let finRecapT = null;
 function verifierFinRecap() {
-  if (!(vue() === "plateau" || test) || jeu?.phase !== "recap" || jeu.statut !== "en_cours" || busy) return;
-  if (annEnCours || annFile.length || bdEnCours || etapeEtat) return;
+  if (!(vue() === "plateau" || test) || jeu?.phase !== "recap" || jeu.statut !== "en_cours") return;
+  const prets = jeu.ordre.every(id => jeu.prets?.[id]);
+  /* tout le monde est prêt mais le récap n’a pas fini (BD, animation, envoi) : on revérifie un peu plus tard */
+  const relancer = ms => { clearTimeout(finRecapT); finRecapT = setTimeout(verifierFinRecap, ms); };
+  if (busy || annEnCours || annFile.length || bdEnCours || etapeEtat) { if (prets) relancer(600); return; }
   const vu = Date.now() - recapDebut();
-  const tous = jeu.ordre.every(id => jeu.prets?.[id]) && vu >= RECAP_MIN, delai = vu >= DELAI_RECAP;
-  if (!tous && !delai) return;
+  const tous = prets && vu >= RECAP_MIN, delai = vu >= DELAI_RECAP;
+  if (!tous && !delai) { if (prets) relancer(Math.max(200, RECAP_MIN - vu + 50)); return; }
   if (finRecapLance === jeu.mancheId) return;
   finRecapLance = jeu.mancheId;
   agir(g => { if (g.phase === "recap") finRecap(g); });
@@ -8168,6 +8185,9 @@ function rendreJoueur() {
     DB.graver($app); lierBarre();
     if (jeu.statut === "en_cours" && jeu.scores && jeu.ordre.includes(me) && !jeu.mj && !["objets", "objets_vus"].includes(jeu.phase)) {
       $app.insertAdjacentHTML("beforeend", `<div class="vue-plateau-barre"><button id="vueplat" class="${vueTel ? "on" : ""}">${DB.icone(vueTel ? "laurier" : "jeux", 22)} ${vueTel ? "Revenir à mon jeu" : "Vue plateau"}</button></div>`);
+      /* le bouton principal (valider) rejoint la barre du bas, à gauche de « Vue plateau » */
+      const vz = $app.querySelector(".valider-zone button.primary, #vcarte, #pret");
+      if (vz && !vueTel) { const zone = vz.parentElement; vz.classList.add("vp-valider"); $app.querySelector(".vue-plateau-barre").prepend(vz); if (zone && !zone.querySelector("button, select, input") && zone.textContent.trim() === "") zone.remove(); }
       const vp = $app.querySelector("#vueplat"); if (vp) vp.onclick = () => { vueTel = vueTel ? null : cleProgTel(); rendre(); window.scrollTo(0, 0); $app.scrollTop = 0; const tel = $app.closest?.(".tel"); if (tel) tel.scrollTop = 0; };
     } };
   if (jeu.statut === "en_cours" && jeu.mj && jeu.ordre.includes(me)) { if (!ecranMiniJeu(me, pied)) fin(); return; }
@@ -8438,7 +8458,7 @@ function bdIcones(c) {
       pions_valeur_tour: () => chip("pion-bois", e.v > 0 ? `+${e.v}` : `−${Math.abs(e.v)}`, e.v > 0 ? "plus" : "moins"),
       perso_frisbee: () => chip("relance", "", "plus"), perso_psycho: () => chip("cadenas"), perso_asso: () => chip("gain", "+1", "plus"),
       perso_lunettes: () => chip("oeil"), perso_vrac: () => chip("pion-bois", "×2", "plus"), perso_pikachu: () => chip("pion-bois", "+1", "plus"),
-      perso_agay: () => chip("gain", "", "plus"), perso_ferrari: () => chip("gain", "", "plus"), perso_fairepart: () => chip("perte", "", "moins"),
+      perso_agay: () => chip("gain", "", "plus"), perso_ferrari: () => `<span class="delta plus adv"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22L20 6M11 6h9v9"/></svg>${PERS}</span>`, perso_fairepart: () => chip("perte", "", "moins"),
       perso_platre: () => chip("cadenas", "", "moins"), perso_groscoquin: () => chip("pion-fer", "−1", "moins"), perso_coquin: () => chip("relance"),
       perso_oiseaux: () => chip("gain", "", "plus"), perso_agora: () => chip("gain", "", "plus")
     };
