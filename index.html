@@ -964,6 +964,13 @@ img,svg,table,pre{max-width:100%}
 .mini-dieu{display:inline-grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--t) 30%,#fffdf7);border:2px solid var(--t);color:#2a2118;font:800 11px var(--font-titre);object-fit:cover;flex:none}
 .pion.pion-d{display:inline-grid;place-items:center}
 .pion.pion-d .mini-dieu{position:relative;z-index:1}
+.valeur-pions{margin:8px 0;padding:8px 12px;border-radius:12px;background:var(--surface-haute);border:2px solid var(--or);font-weight:600}
+.valeur-pions svg{vertical-align:-5px}
+.choix-obj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.choix-obj .co-ic{display:grid;justify-items:center;gap:3px;padding:6px 2px!important;min-height:0;border-radius:14px!important;background:var(--surface-haute);border:2px solid var(--ligne);font:700 10px var(--font-titre);letter-spacing:.03em;text-transform:uppercase;color:var(--encre)}
+.choix-obj .co-ic .medaillon{width:40px;height:40px;border-width:3px}
+.choix-obj .co-ic.on{border-color:var(--or);background:var(--or-clair);color:#2a2118;box-shadow:0 0 0 3px #e0b13a55}
+.choix-obj .co-ic:disabled{opacity:.4}
 .pd-btn{display:inline-flex;align-items:center;gap:3px;min-width:0;padding:4px 8px!important;border-radius:999px!important;font-weight:800}
 .pd-btn.on{background:var(--or-clair)!important;border-color:var(--or)!important;color:#2a2118}
 .pd-btn:disabled{opacity:.3;filter:grayscale(1)}
@@ -1396,7 +1403,11 @@ body.tel-orage h1,body.tel-orage h2{color:#f6dc8a}
 .cs2-dos{width:100%;aspect-ratio:5/7;display:grid;place-items:center;border-radius:var(--r-carte)}
 /* cartes : l’effet en grands pictogrammes, la citation en second ; appui long sur les pictos = texte complet */
 .co-pictos{display:flex;justify-content:center;padding:6px 0 2px;-webkit-touch-callout:none;user-select:none;cursor:help}
-.co-pictos .bd-icones{justify-content:center;gap:10px}
+.co-pictos .bd-icones{justify-content:center;gap:10px;flex-wrap:wrap}
+.co-pictos .bd-icones .delta{color:var(--encre);background:var(--surface-haute)}
+.co-pictos .bd-icones .delta.plus{color:var(--olivier)}
+.co-pictos .bd-icones .delta.moins{color:var(--terre-cuite)}
+.revele-carte .co-eff{margin-top:10px;white-space:normal;overflow:visible}
 .co-pictos .bd-icones .delta{opacity:1;transform:none;animation:none;font-size:22px;padding:6px 14px 6px 8px;gap:6px}
 .co-pictos .bd-icones .delta svg{width:38px;height:38px}
 .co-pictos .bd-icones .pion{width:22px;height:22px}
@@ -4051,7 +4062,7 @@ var qrcode = function() {
       OBJ.forEach(function (ob, k) {
         var v = (j.scores && j.scores[ob.id]) || 0; if (!v) return;
         var a = pt(k, R0 + 6, off), b = v >= MAX ? pt(k, RL - 36, off) : pt(k, dist(v), off);
-        h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="stroke:' + j.c + '" stroke-width="4" stroke-linecap="round" opacity=".85"/>';
+        h += '<line data-lk="' + i + '-' + k + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="stroke:' + j.c + '" stroke-width="4" stroke-linecap="round" opacity=".85"/>';
       });
     });
     js.forEach(function (j, i) {
@@ -4059,7 +4070,7 @@ var qrcode = function() {
       OBJ.forEach(function (ob, k) {
         var v = (j.scores && j.scores[ob.id]) || 0; if (!v) return;
         var b = pt(k, v >= MAX ? RL - 50 : dist(v), off), s = 12, fini = j.completes ? j.completes.indexOf(ob.id) >= 0 : v >= FIN;
-        h += '<g' + (j.anim === ob.id ? ' class="db-tombe"' : '') + '><rect x="' + (b[0] - s / 2 + 2) + '" y="' + (b[1] - s / 2 + 3) + '" width="' + s + '" height="' + s + '" rx="2" style="fill:var(--ombre)"/>' +
+        h += '<g data-pk="' + i + '-' + k + '" data-x="' + b[0].toFixed(1) + '" data-y="' + b[1].toFixed(1) + '"' + (j.anim === ob.id ? ' class="db-tombe"' : '') + '><rect x="' + (b[0] - s / 2 + 2) + '" y="' + (b[1] - s / 2 + 3) + '" width="' + s + '" height="' + s + '" rx="2" style="fill:var(--ombre)"/>' +
           (fini ? '<rect x="' + (b[0] - s / 2 - 3) + '" y="' + (b[1] - s / 2 - 3) + '" width="' + (s + 6) + '" height="' + (s + 6) + '" rx="3.5" fill="#f2d27a" stroke="#9a6a14" stroke-width="1.2"/>' : '') +
           '<rect x="' + (b[0] - s / 2) + '" y="' + (b[1] - s / 2) + '" width="' + s + '" height="' + s + '" rx="2" style="fill:' + j.c + '" stroke="' + (fini ? '#c8961e' : '#2a2118') + '" stroke-width="' + (fini ? 1.6 : 1.3) + '"/>' +
           '<path d="M' + (b[0] - s / 2 + 1.5) + ' ' + (b[1] + s / 2 - 3) + 'V' + (b[1] - s / 2 + 1.5) + 'H' + (b[0] + s / 2 - 3) + '" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/><title>' + j.nom + ' : ' + v + ' en ' + ob.nom + '</title></g>';
@@ -4846,7 +4857,10 @@ function appliquerCarteBrut(g, pid, cid, inp, rejeu, miroir) {
   let msg = "";
   switch (e.t) {
     case "gain":
-      if (e.n === 1) { (g.reportPions = g.reportPions || {})[pid] = {o, cid}; msg = `${nom} : chaque pion posé en ${court(o)} ce tour rapportera 1 pion au prochain tour.`; break; }
+      if (e.n === 1) {
+        /* carte rejouée après la pose des pions (Lignée…) : l’effet vaut pour les pions du prochain tour */
+        if (rejeu || g.phase === "completion") { (g.reportProchain = g.reportProchain || {})[pid] = {o, cid}; msg = `${nom} : au prochain tour, chaque pion posé en ${court(o)} rapportera 1 pion au tour suivant.`; break; }
+        (g.reportPions = g.reportPions || {})[pid] = {o, cid}; msg = `${nom} : chaque pion posé en ${court(o)} ce tour rapportera 1 pion au prochain tour.`; break; }
       msg = `${nom} : ${fait(ajouter(g, pid, o, e.n), o)}.`;
       if (e.n === 2 && !miroir && !rejeu && inp && inp.cible && autres.includes(inp.cible)) { msg += ` ${nm[inp.cible]} perd 1 en ${court(o)}.`; viser(g, pid, inp.cible, {k: "pertes", l: [o]}); }
       break;
@@ -5528,7 +5542,7 @@ function lancerBD() {
     planche.querySelectorAll(".bd-curseur").forEach(e => e.remove());
     planche.insertAdjacentHTML("beforeend", `<div class="bd-case ${gauche ? "" : "inverse"}" style="--c:${couleur(pid)};--t:${t}" aria-label="${esc(d.nom)}, pour ${esc(jeu.noms[pid])}">
       <div class="bd-dieu"><div class="bd-portrait">${d.image ? `<img alt="${esc(d.nom)}" src="${d.image}">` : DB.portrait(t, d.nom)}</div></div>
-      <div class="bd-droite"><div class="bd-bulle"><svg class="bd-queue" viewBox="0 0 44 34" aria-hidden="true"><path d="M44 4L3 28L44 22z" fill="#fffdf7"/><path d="M42 5L3 28L42 21" fill="none" stroke="#2a2118" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><p aria-label="${esc(txt)}"><b class="bd-qui">${["madeleine", "coleen", "guillemette", "nicole", "jeanne"].includes(d.id) ? "Déesse" : "Dieu"} ${esc(d.nom)} à ${esc(jeu.noms[pid])} :</b><span class="bd-txt"></span><span class="bd-curseur"></span></p>${bdIcones(CARTE[inf.carte])}</div><div class="bd-lecteur">${pastille(pid, 30)} ${esc(jeu.noms[pid])} lit à voix haute</div></div>
+      <div class="bd-droite"><div class="bd-bulle"><svg class="bd-queue" viewBox="0 0 44 34" aria-hidden="true"><path d="M44 4L3 28L44 22z" fill="#fffdf7"/><path d="M42 5L3 28L42 21" fill="none" stroke="#2a2118" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><p aria-label="${esc(txt)}"><b class="bd-qui">${["madeleine", "coleen", "guillemette", "nicole", "jeanne"].includes(d.id) ? "Déesse" : "Dieu"} ${esc(d.nom)} à ${esc(jeu.noms[pid])} :</b><span class="bd-txt"></span><span class="bd-curseur"></span></p>${bdIcones(CARTE[inf.carte])}</div></div>
     </div>`);
     const cas = planche.lastElementChild;
     requestAnimationFrame(() => sc.scrollTo({top: Math.max(0, cas.offsetTop - (sc.clientHeight - cas.offsetHeight) / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
@@ -5752,6 +5766,7 @@ function resolu(g) {
   const s = g.suite; g.suite = null;
   if (s === "resolution") { g.phase = "resolution"; continuerResolution(g); }
   else if (s === "choix") g.phase = "choix";
+  else if (s === "fin") finirPartie(g);
   else if (s === "points") g.phase = "points"; else if (s === "dieu") g.phase = "dieu"; else finTour(g);
 }
 
@@ -5764,7 +5779,7 @@ function resolu(g) {
    3. « recap » : page de récapitulatif, puis le plateau évolue et le tour suivant commence. */
 const DELAI_RECAP = 60000;
 /* avancée des pions sur le plateau après le récap : un cran toutes les PAS_PIONS ms */
-const PAS_PIONS = 1000, ANIM_PIONS_MAX = 60000;
+const PAS_PIONS = 820, ANIM_PIONS_MAX = 60000;
 function remettre(g, d, c) { if (!c || !g.paquets[d]) return; g.paquets[d].push(c); g.paquets[d] = shuffle(g.paquets[d]); }
 /* cartes proposées après les relances (chaque relance retire toutes les cartes, mêmes dieux) et les relances de Jeanne (Téléphone) */
 function offreApres(ctx, rel, rj) {
@@ -5823,8 +5838,15 @@ function debutManche(g) {
   g.tour = 0;
   log(g, `Tour ${g.manche} : chacun choisit sa carte et pose ses pions.`);
   g.tourLog = [];
-  /* criquets : les effets de parcours (Repas) passent avant le choix des dieux */
-  if (cataActive(g) === "criquets" && cataTour(g) === 1) { verifier(g); if (g.file.length) { g.phase = "completion"; g.suite = "choix"; } }
+  /* catastrophe : les objectifs atteints au début du tour appliquent leurs effets avant le choix des cartes,
+     et si un joueur atteint ainsi ${OBJECTIFS_POUR_FINIR} objectifs, la partie s’arrête avant le tour */
+  if (cataActive(g)) {
+    verifier(g);
+    const fin = g.ordre.some(id => g.completes[id].length >= OBJECTIFS_POUR_FINIR);
+    if (fin) log(g, `${g.ordre.filter(id => g.completes[id].length >= OBJECTIFS_POUR_FINIR).map(id => g.noms[id]).join(" et ")} a complété ${OBJECTIFS_POUR_FINIR} objectifs avec la catastrophe : la partie s’arrête avant le tour.`);
+    if (g.file.length) { g.phase = "completion"; g.suite = fin ? "fin" : "choix"; }
+    else if (fin) finirPartie(g);
+  }
 }
 /* ---------- Duel : deux joueurs (ou plus) ont choisi le même dieu, les dieux sont jaloux ---------- */
 const DUEL_TIMEOUT = 9000;
@@ -5923,6 +5945,7 @@ function demarrerResolution(g) {
   g.phase = "resolution"; g.resIdx = 0; g.resEtape = "carte"; g.platreBloque = {}; g.platreRecap = null;
   g.recapAvant = Object.fromEntries(g.ordre.map(id => [id, {...g.scores[id]}]));
   g.recapEtapes = {}; g.blizzardGuides = {}; g.blizzardPerdu = {}; g.machineTour = null;
+  if (g.reportProchain && Object.keys(g.reportProchain).length) { g.reportPions = {...(g.reportPions || {}), ...g.reportProchain}; g.reportProchain = {}; }
   g.ordre.forEach(id => { const o = g.plans?.[id]?.machine;
     if (!g.machineTour && o && OBJECTIFS.some(x => x.id === o) && aObjet(g, id, "machine") && !g.objetUtilise?.[id]) {
       g.objetUtilise = g.objetUtilise || {}; g.objetUtilise[id] = true; g.machineTour = {o, par: id};
@@ -6078,16 +6101,7 @@ function finManche(g) {
   /* dernière manche : on passe quand même par le récap, les scores finaux viennent après (finRecap) */
   if (g.finApresRecap) log(g, `${g.ordre.filter(id => g.completes[id].length >= OBJECTIFS_POUR_FINIR).map(id => g.noms[id]).join(" et ")} a complété ${OBJECTIFS_POUR_FINIR} objectifs : récap, puis fin de la partie.`);
 }
-/* « Lis ta carte à voix haute » : pendant la BD, le téléphone montre sa carte au joueur dont c’est le tour */
-function lectureTel(me) {
-  const l = bdListe(), t = Date.now() - (jeu.recapT || 0);
-  let deb = 0, mon = null;
-  for (const id of l) { if (id === me) { mon = deb; break; } deb += bdDureeCase(id); }
-  if (mon == null || t >= mon + bdDureeCase(me)) return `<p class="recap-info-tel">Regardez le plateau !</p>`;
-  const maintenant = t >= mon, prochain = maintenant ? mon + bdDureeCase(me) : mon;
-  setTimeout(() => { if (jeu?.phase === "recap") rendre(); }, Math.max(50, prochain - t + 40));
-  return `<div class="lire-carte ${maintenant ? "maintenant" : ""}"><p class="lc-titre">${maintenant ? "À toi de lire !" : "Prépare-toi à lire"}</p><p class="lc-texte">${esc(bdTexte(me))}</p></div>`;
-}
+function finirPartie(g) { (g.offre || []).forEach(o => remettre(g, o.dieu, o.carte)); g.offre = []; g.statut = "fini"; g.phase = "fin"; g.finT = Date.now(); log(g, "Fin de la partie."); }
 function finRecap(g) {
   if (g.phase !== "recap") return;
   if (g.finApresRecap) { g.recapFinT = Date.now(); g.statut = "fini"; g.phase = "fin"; g.finT = Date.now(); log(g, "Fin de la partie."); return; }
@@ -6210,7 +6224,7 @@ function ecranChoix(me, pied) {
     const en = entrees(c, me), premier = !p.vuCarte; p.vuCarte = true;
     if (premier) DB.son("revelation");
     $app.innerHTML = `${titre}<h1>${esc(dieu(o.dieu).nom)} t’accorde…</h1>
-      <div class="revele-carte ${premier ? "anim" : ""}">${carteHtml(cid, "")}</div>${en.h}
+      <div class="revele-carte ${premier ? "anim" : ""}">${carteHtml(cid, "", false, true)}</div>${en.h}
       <div class="row" style="margin-top:14px"><button class="primary" id="vcarte" ${!en.pret ? "disabled" : ""}>Valider</button></div>
       <h2>Tes points</h2>${mesScores(me)}${pied}`;
     lierEntrees();
@@ -7065,12 +7079,12 @@ function etapeCarte() {
   const e = Date.now() - revele.t;
   return e < DELAI_LECTURE ? 0 : e < DELAI_LECTURE + DELAI_BOUTON ? 1 : 2;
 }
-function carteHtml(cid, titre, cacherEffet) {
+function carteHtml(cid, titre, cacherEffet, avecTexte) {
   const c = CARTE[cid], d = dieu(c.dieu), t = d?.objs?.[0] ? `var(--obj-${d.objs[0]})` : "var(--or)";
   const cat = "";
   const ic = OBJECTIFS.some(o => o.id === c.obj) ? c.obj : "laurier";
   return `<article class="carte-obj" style="--teinte:${t};width:100%;max-width:440px;margin:10px 0"><div class="co-tete"><span class="medaillon">${DB.icone(ic)}</span><div><small>CARTE DE ${esc((d?.nom || "").toUpperCase())}${cat}</small><b>${esc(titre || OBJECTIFS.find(o => o.id === c.obj)?.court || d?.nom || "")}</b></div></div>
-    <div class="co-corps">${cacherEffet ? "" : `<div class="co-pictos" title="${esc(decrire(c))}" aria-label="${esc(decrire(c))}">${bdIcones(c)}</div>`}<div class="meandre"></div><p class="co-cit">${esc(citer(c))}</p></div></article>`;
+    <div class="co-corps">${cacherEffet ? "" : `<div class="co-pictos" title="${esc(decrire(c))}" aria-label="${esc(decrire(c))}">${bdIcones(c)}</div>`}<div class="meandre"></div><p class="co-cit">${esc(citer(c))}</p>${avecTexte && !cacherEffet ? `<p class="co-eff">${esc(decrire(c))}</p>` : ""}</div></article>`;
 }
 function effetObjectifHtml(o) {
   const e = EFFETS_OBJECTIFS[o];
@@ -7107,7 +7121,37 @@ function scoresAffiches(pid) {
   const a = animP.from[pid], b = jeu.scores[pid];
   return Object.fromEntries(OBJECTIFS.map(o => { const x = a[o.id] ?? b[o.id], d = b[o.id] - x; return [o.id, x + Math.sign(d) * Math.min(Math.abs(d), animP.step)]; }));
 }
-function majRoue() { const s = $app.querySelector(".roue-boite svg.roue"); if (s) s.outerHTML = roue(); }
+/* avancée des pions : chaque pion roule (quart de tour, petit saut) de son ancienne case à la nouvelle, sa trace le suit */
+const DUREE_ROULE = 700;
+function majRoue() {
+  const s = $app.querySelector(".roue-boite svg.roue"); if (!s) return;
+  const avant = {}, traits = {};
+  s.querySelectorAll("[data-pk]").forEach(g => { avant[g.dataset.pk] = [+g.dataset.x, +g.dataset.y]; });
+  s.querySelectorAll("[data-lk]").forEach(l => { traits[l.dataset.lk] = [+l.getAttribute("x2"), +l.getAttribute("y2")]; });
+  s.outerHTML = roue();
+  const n = $app.querySelector(".roue-boite svg.roue"); if (!n || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const centre = [400, 400];
+  n.querySelectorAll("[data-pk]").forEach(g => {
+    const x = +g.dataset.x, y = +g.dataset.y, a = avant[g.dataset.pk] || centre, dx = a[0] - x, dy = a[1] - y;
+    if (Math.hypot(dx, dy) < .5) return;
+    g.style.transformBox = "fill-box"; g.style.transformOrigin = "center";
+    g.parentNode.appendChild(g);
+    g.animate([
+      {transform: `translate(${dx}px, ${dy}px) rotate(-90deg) scale(1)`, filter: "drop-shadow(0 0 0 transparent)"},
+      {transform: `translate(${dx * .5}px, ${dy * .5 - 16}px) rotate(-45deg) scale(2.1)`, filter: "drop-shadow(0 0 5px #ffd76a) drop-shadow(0 0 2px #fff)", offset: .5},
+      {transform: "translate(0, 2px) rotate(0) scale(.92)", offset: .82},
+      {transform: "none", filter: "drop-shadow(0 0 0 transparent)"}
+    ], {duration: DUREE_ROULE, easing: "cubic-bezier(.45,.05,.35,1)"});
+  });
+  n.querySelectorAll("[data-lk]").forEach(l => {
+    const x2 = +l.getAttribute("x2"), y2 = +l.getAttribute("y2"), a = traits[l.dataset.lk] || [+l.getAttribute("x1"), +l.getAttribute("y1")];
+    if (Math.hypot(a[0] - x2, a[1] - y2) < .5) return;
+    const t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    const pas = now => { const t = Math.min(1, (now - t0) / DUREE_ROULE), e = ease(t);
+      l.setAttribute("x2", (a[0] + (x2 - a[0]) * e).toFixed(1)); l.setAttribute("y2", (a[1] + (y2 - a[1]) * e).toFixed(1)); if (t < 1 && l.isConnected) requestAnimationFrame(pas); };
+    l.setAttribute("x2", a[0]); l.setAttribute("y2", a[1]); requestAnimationFrame(pas);
+  });
+}
 function animerPions() {
   if (!jeu?.recapAvant || !jeu.recapFinT || animP) return;
   const cle = jeu.recapManche + "|" + jeu.recapFinT;
@@ -7182,6 +7226,8 @@ function effetsActifs(pid) {
   if (jeu.completes[pid].includes("culture")) l.push(["bonus", "Culture complétée : les cartes et les dieux face cachée t’apparaissent face visible.", "Voit tout", "oeil", false, {fin: "culture"}]);
   (jeu.blocages || []).forEach(x => l.push(["malus", x.foudre ? `La foudre de la Tempête a frappé ${court(x.o)} : personne n’y gagne de points pendant ce tour.` : `Personne ne gagne de points en ${court(x.o)} pendant ce tour.`, x.foudre ? "Foudre" : "Bloqué", x.o, false, x.foudre ? null : {mi: "bonheur", par: x.par}]));
   if (jeu.platre) l.push(["malus", `Plâtre : personne ne gagne de points en ${court(jeu.platre.o)} pendant ce tour.`, "Plâtre", jeu.platre.o, false, jeu.platre.cid ? {carte: jeu.platre.cid, par: jeu.platre.par} : null]);
+  const rpx = jeu.reportProchain?.[pid];
+  if (rpx) l.push(["bonus", `${jeu.phase === "choix" ? "Ce tour-ci" : "Au prochain tour"}, chaque pion posé en ${court(rpx.o)} te rapporte 1 pion pour le tour suivant.`, `Pions en ${court(rpx.o)}`, rpx.o, jeu.phase !== "choix", {carte: rpx.cid, par: pid}]);
   if (!monTour || jeu.phase === "choix") {
     const b = jeu.bonus?.[pid] || 0, pr = jeu.prochain?.[pid] || {}, rs = jeu.bonusRaisons?.[pid] || [];
     const pn = n => `${n > 0 ? "+" : "−"}${Math.abs(n)} pion${Math.abs(n) > 1 ? "s" : ""}`;
@@ -7936,12 +7982,17 @@ function lierBarre() {
   if (action) $app.querySelectorAll("[data-pan='objet']").forEach(b => b.onclick = () => { panneauTel = panneauTel === "objet" ? "" : "objet"; rendre(); });
   maintenir(action ? "[data-pan]:not([data-pan='objet'])" : "[data-pan]", "pan", v => { panneauTel = v; });
 }
+/* objectifs deux par ligne : l’effet d’un objectif ouvert s’affiche sous la paire, sans casser la ligne */
+function parPaires(items, ouvert) {
+  const i = items.findIndex(x => x.k === ouvert), out = items.map(x => x.h);
+  if (i >= 0) out.splice(Math.min(items.length, (i | 1) + 1), 0, items[i].eff);
+  return out.join("");
+}
 function mesScores(pid) {
   const sc = jeu.scores[pid], comp = jeu.completes[pid];
-  return `<div class="lignes-pions">${OBJECTIFS.map(o => `<div class="ligne-pion score touchable ${objTel === o.id ? "mise ouverte" : ""}" data-to="${o.id}" role="button" tabindex="0" aria-expanded="${objTel === o.id}">
+  return `<div class="lignes-pions">${parPaires(OBJECTIFS.map(o => ({k: o.id, eff: `<div class="card small">${effetObjectifHtml(o.id)}</div>`, h: `<div class="ligne-pion score touchable ${objTel === o.id ? "mise ouverte" : ""}" data-to="${o.id}" role="button" tabindex="0" aria-expanded="${objTel === o.id}">
       <span class="lp-obj"><span class="medaillon" style="--t:var(--obj-${o.id})">${DB.icone(o.id)}</span><span class="lp-nom">${esc(o.court)}</span></span>
-      ${cpt("ms-" + pid + "-" + o.id, sc[o.id], "s")}<span class="lp-etat">${comp.includes(o.id) ? laurier() : ""}</span><span class="muted small">sur ${MAX_PAR_OBJECTIF}</span></div>
-      ${objTel === o.id ? `<div class="card small">${effetObjectifHtml(o.id)}</div>` : ""}`).join("")}
+      ${cpt("ms-" + pid + "-" + o.id, sc[o.id], "s")}<span class="lp-etat">${comp.includes(o.id) ? laurier() : ""}</span><span class="muted small">sur ${MAX_PAR_OBJECTIF}</span></div>`})), objTel)}
     <div class="total-ligne"><strong>Total</strong>${cpt("mt-" + pid, total(sc))}</div></div>`;
 }
 /* pendant la résolution, tant que ses propres pions ne sont pas appliqués, le joueur garde l’aperçu « après ton tour »
@@ -7989,6 +8040,14 @@ function cataBandeauTel(me) {
 /* pions de dieu à poser avec les autres (écran de pose du téléphone) : {pds, choix} */
 let pdCtx = null;
 const miniDieu = (d, t = 20) => d?.image ? `<img class="mini-dieu" src="${d.image}" alt="" style="width:${t}px;height:${t}px">` : `<span class="mini-dieu" style="--t:var(--obj-${d?.objs?.[0] || "culture"});width:${t}px;height:${t}px;font-size:${Math.round(t * .55)}px">${esc((d?.nom || "?")[0])}</span>`;
+/* valeur des pions quand elle n’est pas de 1 : indiquée une seule fois au-dessus des objectifs */
+function valeursPions(pid, avecTour) {
+  const vs = OBJECTIFS.map(o => [o.id, valeurPion(jeu, pid, o.id, avecTour)]).filter(([, v]) => v !== 1);
+  if (!vs.length) return "";
+  if (vs.length === OBJECTIFS.length && vs.every(([, v]) => v === vs[0][1])) return `<p class="valeur-pions">Ce tour-ci, chaque pion vaut <b>${signe(vs[0][1])}</b>.</p>`;
+  const par = {}; vs.forEach(([o, v]) => (par[v] = par[v] || []).push(o));
+  return `<p class="valeur-pions">${Object.entries(par).map(([v, l]) => `Chaque pion vaut <b>${signe(+v)}</b> en ${l.map(o => `${DB.icone(o, 20)} ${esc(court(o))}`).join(", ")}`).join(" · ")}.</p>`;
+}
 function blocPions(pid, nb, avecTour, idBouton, libelle) {
   const sc = jeu.scores[pid];
   // un pion négatif ne peut être posé que là où il reste des points
@@ -7999,18 +8058,19 @@ function blocPions(pid, nb, avecTour, idBouton, libelle) {
   const pds = pdCtx?.pds || [], pdc = pdCtx?.choix || {};
   const pdRes = pds.map(c => `<span class="pion pion-d ${pdc[c.id] ? "vide" : ""}" title="${esc(c.nom)}">${miniDieu(dieu(c.dieu), 18)}</span>`).join("");
   return `${nb === 0 && !pds.length ? `<p>Tu n’as aucun pion à poser ce tour-ci.</p>` : `<div class="reserve">${Array.from({length: Math.min(nb, 10)}, (_, i) => `<span class="pion ${i < reste ? "" : "vide"}"></span>`).join("")}${pdRes}<span class="reserve-t">${reste} pion${reste > 1 ? "s" : ""} à poser sur ${nb}${pds.length ? ` · ${pds.map(c => esc(c.nom) + (pdc[c.id] ? " posé" : " à poser")).join(", ")}` : ""}</span></div>`}
+    ${valeursPions(pid, avecTour)}
     ${aObjet(jeu, pid, "peluche") ? `<p class="muted small">${objIco("peluche", 18)} Peluche Pokémon : tes points de Culture vont en Jeux.</p>` : ""}
-    <div class="lignes-pions">${OBJECTIFS.filter(o => !(o.id === "culture" && aObjet(jeu, pid, "peluche"))).map(o => {
+    <div class="lignes-pions">${parPaires(OBJECTIFS.filter(o => !(o.id === "culture" && aObjet(jeu, pid, "peluche"))).map(o => {
       const a = alloc[o.id] || 0, v = valeurPion(jeu, pid, o.id, avecTour);
       const pdIci = pds.filter(c => pdc[c.id] === o.id).length;
       const apres = Math.max(0, Math.min(plafond(jeu, pid, o.id), sc[o.id] + a * v + pdIci * valeurPion(jeu, pid, o.id, false)));
       const pdBtns = pds.map(c => { const ok = c.e.objs.includes(o.id) && !jeu.completes[pid].includes(o.id), on = pdc[c.id] === o.id;
         return `<button class="pd-btn ${on ? "on" : ""}" data-pd="${c.id}|${o.id}" ${ok ? "" : "disabled"} aria-pressed="${on}" aria-label="${esc(c.nom)} en ${esc(o.court)}">${miniDieu(dieu(c.dieu), 20)}${on ? "✓" : "+"}</button>`; }).join("");
-      return `<div class="ligne-pion touchable ${a ? "mise" : ""} ${objTel === o.id ? "ouverte" : ""}" data-lo="${o.id}"><button class="lp-obj" data-vo="${o.id}" aria-expanded="${objTel === o.id}" aria-label="Voir l’effet de ${esc(o.court)}"><span class="medaillon" style="--t:var(--obj-${o.id})">${DB.icone(o.id)}</span><span class="lp-nom">${esc(o.court)}</span></button>
-        ${cpt("bp-" + pid + "-" + o.id, apres, "s")}<span class="lp-etat">${jeu.completes[pid].includes(o.id) ? laurier() : ""}${v !== 1 ? `<span class="puce">${signe(v)}</span>` : ""}</span>
+      return {k: o.id, eff: `<div class="card small effet-obj">${effetObjectifHtml(o.id)}</div>`, h: `<div class="ligne-pion touchable ${a ? "mise" : ""} ${objTel === o.id ? "ouverte" : ""}" data-lo="${o.id}"><button class="lp-obj" data-vo="${o.id}" aria-expanded="${objTel === o.id}" aria-label="Voir l’effet de ${esc(o.court)}"><span class="medaillon" style="--t:var(--obj-${o.id})">${DB.icone(o.id)}</span><span class="lp-nom">${esc(o.court)}</span></button>
+        ${cpt("bp-" + pid + "-" + o.id, apres, "s")}<span class="lp-etat">${jeu.completes[pid].includes(o.id) ? laurier() : ""}</span>
         <div class="pas">${pdBtns}<button data-m="${o.id}" aria-label="Retirer un pion en ${esc(o.court)}" ${a <= 0 ? "disabled" : ""}>−</button><output>${a}</output>
-        <button data-p="${o.id}" aria-label="Ajouter un pion en ${esc(o.court)}" ${reste <= 0 || (pluie && a >= 1) || (v < 0 && sc[o.id] + (a + 1) * v < 0) ? "disabled" : ""}>+</button></div></div>${objTel === o.id ? `<div class="card small effet-obj">${effetObjectifHtml(o.id)}</div>` : ""}`;
-    }).join("")}</div>
+        <button data-p="${o.id}" aria-label="Ajouter un pion en ${esc(o.court)}" ${reste <= 0 || (pluie && a >= 1) || (v < 0 && sc[o.id] + (a + 1) * v < 0) ? "disabled" : ""}>+</button></div></div>`};
+    }), objTel)}</div>
     <div class="row valider-zone"><button class="primary large" id="${idBouton}" ${reste !== 0 || busy ? "disabled" : ""}>${libelle}</button></div>`;
 }
 function lierPions() {
@@ -8798,6 +8858,24 @@ function appliquerTheme() {
   if (!o && d) d.remove();
 }
 document.addEventListener("click", e => { if (e.target.closest?.("#themebt")) { store("deus-theme-plateau", themeOrage() ? "agora" : "orage"); rendre(); } });
+/* choix d’un objectif : des icônes à toucher plutôt qu’une liste déroulante */
+function iconiserSelects(racine) {
+  (racine.querySelectorAll ? racine.querySelectorAll("select:not([data-ico])") : []).forEach(sel => {
+    const opts = [...sel.options].filter(o => o.value);
+    if (!opts.length || !opts.every(o => OBJECTIFS.some(x => x.id === o.value))) return;
+    sel.dataset.ico = "1"; sel.hidden = true;
+    const lab = sel.id && racine.querySelector?.(`label[for="${sel.id}"]`);
+    const zone = document.createElement("div"); zone.className = "choix-obj"; zone.setAttribute("role", "radiogroup"); if (lab) zone.setAttribute("aria-label", lab.textContent);
+    zone.innerHTML = opts.map(o => `<button type="button" class="co-ic ${sel.value === o.value ? "on" : ""}" data-v="${o.value}" aria-pressed="${sel.value === o.value}" ${sel.disabled ? "disabled" : ""}><span class="medaillon" style="--t:var(--obj-${o.value})">${DB.icone(o.value, 26)}</span><span>${esc(court(o.value))}</span></button>`).join("");
+    zone.querySelectorAll("button").forEach(b => b.onclick = () => {
+      sel.value = b.dataset.v; DB.son("panneau");
+      zone.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      sel.dispatchEvent(new Event("change", {bubbles: true}));
+    });
+    sel.after(zone);
+  });
+}
+new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === "SELECT") iconiserSelects(n.parentNode); else iconiserSelects(n); } }))).observe(document.documentElement, {childList: true, subtree: true});
 function rendre() {
   setTimeout(apresRendu, 20); setTimeout(appliquerTheme, 0); setTimeout(() => { if (musiqueAutorisee) musiqueSelonEcran(); }, 0);
   setTimeout(animerCloche, 0); setTimeout(animerDe, 0); setTimeout(animerTaureau, 0); setTimeout(animerPiece, 0); setTimeout(animerCarteSpe, 0); setTimeout(animerColere, 0);
